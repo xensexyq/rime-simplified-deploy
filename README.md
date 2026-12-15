@@ -12,7 +12,7 @@
 
 面向 Linux 桌面的 **Fcitx5 + Rime + 雾凇拼音（rime_ice）**，把常用中文短语、英文单词以及机器人/AI 工程术语以独立词典挂载到现有方案。
 
-项目不会替换雾凇拼音主词库，不会清空用户目录，也不会修改用户词频数据库。雾凇已有的候选排序、自动纠错、中英混输、Emoji、拆字、标点和快捷键继续保留。
+项目不会替换雾凇拼音主词库，不会清空用户目录，也不会修改用户词频数据库。雾凇继续负责主拼音和用户学习。补充词表支持简拼、混拼、诗句前缀和英文错拼。
 
 本项目不适用于 IBus、Windows 小狼毫或 macOS 鼠须管。
 
@@ -24,18 +24,21 @@
 
 ## 部署原理
 
-脚本生成四个项目专用文件：
+脚本生成四个词典及方案文件，并安装一个候选过滤器。
 
 - `xense_common_phrases.dict.yaml`
 - `xense_common_phrases.schema.yaml`
 - `xense_english_words.dict.yaml`
 - `xense_english_words.schema.yaml`
+- `lua/xense_shortcuts.lua`
 
-随后只通过 `rime_ice.custom.yaml` 添加两个翻译器和方案依赖：
+脚本通过 `rime_ice.custom.yaml` 挂载两个翻译器、方案依赖和候选过滤器。
 
 ```text
 table_translator@xense_english_words
 table_translator@xense_common_phrases
+lua_filter@*xense_shortcuts
+uniquifier@xense_shortcuts
 ```
 
 项目不会直接修改以下雾凇文件或数据：
@@ -52,7 +55,7 @@ table_translator@xense_common_phrases
 
 ## 安装
 
-适用于 Linux 桌面的 Fcitx5；先安装雾凇拼音并确认可以正常输入。远程安装器可补齐 Debian/Ubuntu 系统依赖，但不会自动安装雾凇。其他系统请自行准备依赖。
+适用于 Linux 桌面的 Fcitx5 和启用 Lua 的 librime（Ubuntu 软件包为 `librime-plugin-lua`）。先安装雾凇拼音并确认可以正常输入。远程安装器可补齐 Debian/Ubuntu 系统依赖，但不会自动安装雾凇。其他系统请自行准备依赖。
 
 需要检查脚本后再部署时：
 
@@ -94,7 +97,9 @@ bash deploy.sh
 ```text
 install.sh     下载、检查依赖与安装入口
 deploy.sh      配置补丁、词典生成及 Rime 部署
-chinese/       中文补充短语
+matching.py    生成简拼、混拼、前缀与错拼编码
+lua/           将匹配的缩写与英文补充到候选栏
+chinese/       中文补充短语、成语、古诗词和专业术语
 english/       英文词汇与工程别名
 tests/         隔离配置及候选回归检查
 ```
@@ -132,24 +137,29 @@ tests/         隔离配置及候选回归检查
 
 ## 候选排序策略
 
-雾凇主拼音翻译器保持原有权重和用户学习能力。补充词典采用保守排序：
+默认每页 9 项，长词推荐从第 10 项开始。部署会取消雾凇强制开启 Emoji 的设置，可以按 F4 切换。已有的自定义页长、长词位置和开关设置优先。
 
-- 中文补充权重为 `1`，低于雾凇主拼音的 `1.2`；
-- 英文补充权重为 `0`；
-- 两个补充词典均不造句、不补全、不建立独立用户词库；
-- 完整拼音仍优先给出中文，专业英文只在输入完整编码时参与候选。
-
-这样可以补充专业词汇，同时尽量不改变已有日常输入手感。
+雾凇主拼音保留原有学习能力。中文补充权重为 `1`，英文补充权重为 `0`。补充词典不造句，不建立单独的用户词库。过滤器保留原首选，给容易被挤到后面的三字简拼和内置英文各补充至多一项，再去重。实际顺序会受个人词频和其他补丁影响。
 
 ## 词表
 
-项目内置 147 条中文补充短语和 439 条英文词汇/别名。
+项目内置 324 条中文短语、成语、诗句和技术词，以及 483 个英文词汇与别名。以下规则只扩展项目词表。
+
+- 三至七个音节可以逐字选用全拼或首字母。更长的词支持前段全拼、后段简拼。输入前两个完整音节且至少五个字母可开始补全。至少五字的词还支持至少四个首字母的前缀。
+- 中文全拼支持一个音节的平翘舌混用（z/zh、c/ch、s/sh）或前后鼻音混用（an/ang、en/eng、in/ing）。单字输入沿用雾凇原规则。
+- 内置英文用小写字母输入，四个字母起可补全前缀。至少六个字母的编码还允许漏一个字母或交换一对相邻字母。完整编码优先于前缀，前缀优先于错拼，同级冲突按词表顺序选择。系统英文词表只补充完整拼写。
+- 诗句按收录的单句匹配。输入片段无法搜索任意位置，也不自动续写下一句。
 
 中文示例：
 
 | 输入 | 候选 |
 | --- | --- |
-| `meiwenti` | 没问题 |
+| `meiwenti`、`mwt` | 没问题 |
+| `sbgb`、`hualongdj` | 事半功倍、画龙点睛 |
+| `cqmyg`、`chuangqian` | 床前明月光 |
+| `yqqlm` | 欲穷千里目 |
+| `sybd`、`shouybd`、`souyanbiaoding` | 手眼标定 |
+| `dyymx` | 大语言模型 |
 | `huiyijiyao` | 会议纪要 |
 | `dayuyanmoxing` | 大语言模型 |
 | `shouyanbiaoding` | 手眼标定 |
@@ -158,7 +168,10 @@ tests/         隔离配置及候选回归检查
 
 | 输入 | 候选 |
 | --- | --- |
-| `github` | GitHub |
+| `github`、`githb` | GitHub |
+| `llm`、`gpu` | LLM、GPU |
+| `pytroch` | PyTorch |
+| `lerob` | LeRobot |
 | `lerobot` | LeRobot |
 | `smolvla` | SmolVLA |
 | `mujoco` | MuJoCo |
@@ -173,7 +186,7 @@ tests/         隔离配置及候选回归检查
 
 自行补充：
 
-- 中文：编辑 `chinese/phrases.tsv`，每行 `词语<Tab>连续小写拼音`；
+- 中文：编辑 `chinese/phrases.tsv`，每行 `词语<Tab>按音节用空格分隔的小写拼音`，例如 `手眼标定<Tab>shou yan biao ding`。旧格式的连续拼音只提供完整编码；
 - 英文：编辑 `english/words.txt`，每行一个词，或 `显示内容<Tab>小写字母输入码`；
 - 修改后重新运行 `bash deploy.sh`。
 
@@ -221,7 +234,7 @@ rime_deployer --build "$rime_dir" /usr/share/rime-data "$rime_dir/build"
 fcitx5-remote -r
 ```
 
-恢复旧补丁后，`xense_*` 生成文件即使仍留在用户目录也不会被主方案加载，可以稍后手工归档。不要立即重跑部署脚本，否则会再次挂载补充词典。
+如果备份中已经挂载补充词典，恢复补丁后仍会读取当前词典。需要恢复旧词表时，使用对应旧版本的部署脚本重新生成。
 
 ## 常见问题
 

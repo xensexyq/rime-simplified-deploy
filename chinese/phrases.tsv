@@ -1,148 +1,333 @@
-# 常用中文补充词组；词语与完整拼音之间为 Tab。手工整理，MIT 许可。
-你好	nihao
-您好	ninhao
-谢谢	xiexie
-谢谢你	xiexieni
-不客气	bukeqi
-没关系	meiguanxi
-不好意思	buhaoyisi
-对不起	duibuqi
-没问题	meiwenti
-辛苦了	xinkule
-麻烦你了	mafannile
-稍等一下	shaodengyixia
-稍后联系	shaohoulianxi
-收到	shoudao
-好的	haode
-可以的	keyide
-知道了	zhidaole
-明白了	mingbaile
-早上好	zaoshanghao
-晚上好	wanshanghao
-晚安	wanan
-回头见	huitoujian
-一会儿见	yihuierjian
-注意安全	zhuyianquan
-生日快乐	shengrikuaile
-节日快乐	jierikuaile
-新年快乐	xinniankuaile
-身体健康	shentijiankang
-工作顺利	gongzuoshunli
-万事如意	wanshiruyi
-心想事成	xinxiangshicheng
-实事求是	shishiqiushi
-举一反三	juyifansan
-事半功倍	shibangongbei
-循序渐进	xunxujianjin
-坚持不懈	jianchibuxie
-与时俱进	yushijujin
-理所当然	lisuodangran
-日常生活	richangshenghuo
-生活用品	shenghuoyongpin
-外卖	waimai
-快递	kuaidi
-收货地址	shouhuodizhi
-手机号码	shoujihaoma
-电子邮箱	dianziyouxiang
-验证码	yanzhengma
-二维码	erweima
-支付宝	zhifubao
-微信支付	weixinzhifu
-网上银行	wangshangyinhang
-公共交通	gonggongjiaotong
-高铁站	gaotiezhan
-地铁站	ditiezhan
-导航	daohang
-目的地	mudidi
-天气预报	tianqiyubao
-工作安排	gongzuoanpai
-工作计划	gongzuojihua
-工作总结	gongzuozongjie
-会议纪要	huiyijiyao
-会议时间	huiyishijian
-项目进度	xiangmujindu
-项目管理	xiangmuguanli
-需求分析	xuqiufenxi
-需求文档	xuqiuwendang
-产品经理	chanpinjingli
-解决方案	jiejuefangan
-具体情况	jutiqingkuang
-截止时间	jiezhishijian
-尽快处理	jinkuaichuli
-及时反馈	jishifankui
-保持联系	baochilianxi
-沟通交流	goutongjiaoliu
-确认一下	querenyixia
-请查收	qingchashou
-请确认	qingqueren
-附件	fujian
-审批流程	shenpiliucheng
-报销	baoxiao
-发票	fapiao
-远程办公	yuanchengbangong
-在线会议	zaixianhuiyi
-共享文档	gongxiangwendang
-用户体验	yonghutiyan
-使用说明	shiyongshuoming
-注意事项	zhuyishixiang
-常见问题	changjianwenti
-中文输入法	zhongwenshurufa
-常用词语	changyongciyu
-英文缩写	yingwensuoxie
-自动补全	zidongbuquan
-简体中文	jiantizhongwen
-开源项目	kaiyuanxiangmu
-代码仓库	daimacangku
-版本控制	banbenkongzhi
-提交记录	tijiaojilu
-合并请求	hebingqingqiu
-拉取请求	laquqingqiu
-代码审查	daimashencha
-持续集成	chixujicheng
-自动部署	zidongbushu
-一键部署	yijianbushu
-环境变量	huanjingbianliang
-配置文件	peizhiwenjian
-命令行	minglinghang
-虚拟环境	xunihuanjing
-依赖管理	yilaiguanli
-软件开发	ruanjiankaifa
-操作系统	caozuoxitong
-数据库	shujuku
-服务器	fuwuqi
-客户端	kehuduan
-浏览器	liulanqi
-网络连接	wangluolianjie
-连接超时	lianjiechaoshi
-权限管理	quanxianguanli
-数据备份	shujubeifen
-恢复配置	huifupeizhi
-错误日志	cuowurizhi
-异常处理	yichangchuli
-单元测试	danyuanceshi
-集成测试	jichengceshi
-性能优化	xingnengyouhua
-人工智能	rengongzhineng
-机器学习	jiqixuexi
-深度学习	shenduxuexi
-神经网络	shenjingwangluo
-大语言模型	dayuyanmoxing
-多模态	duomotai
-具身智能	jushenzhineng
-机器人	jiqiren
-机械臂	jixiebi
-遥操作	yaocaozuo
-运动控制	yundongkongzhi
-轨迹规划	guijiguihua
-强化学习	qianghuaxuexi
-模仿学习	mofangxuexi
-计算机视觉	jisuanjishijue
-数据采集	shujucaiji
-数据标注	shujubiaozhu
-数据集	shujuji
-传感器	chuanganqi
-摄像头	shexiangtou
-相机标定	xiangjibiaoding
-手眼标定	shouyanbiaoding
-坐标系	zuobiaoxi
-末端执行器	moduanzhixingqi
+# 每行一个词，Tab 后用空格分隔拼音音节。
+你好	ni hao
+您好	nin hao
+谢谢	xie xie
+谢谢你	xie xie ni
+不客气	bu ke qi
+没关系	mei guan xi
+不好意思	bu hao yi si
+对不起	dui bu qi
+没问题	mei wen ti
+辛苦了	xin ku le
+麻烦你了	ma fan ni le
+稍等一下	shao deng yi xia
+稍后联系	shao hou lian xi
+收到	shou dao
+好的	hao de
+可以的	ke yi de
+知道了	zhi dao le
+明白了	ming bai le
+早上好	zao shang hao
+晚上好	wan shang hao
+晚安	wan an
+回头见	hui tou jian
+一会儿见	yi hui er jian
+注意安全	zhu yi an quan
+生日快乐	sheng ri kuai le
+节日快乐	jie ri kuai le
+新年快乐	xin nian kuai le
+身体健康	shen ti jian kang
+工作顺利	gong zuo shun li
+万事如意	wan shi ru yi
+心想事成	xin xiang shi cheng
+实事求是	shi shi qiu shi
+举一反三	ju yi fan san
+事半功倍	shi ban gong bei
+循序渐进	xun xu jian jin
+坚持不懈	jian chi bu xie
+与时俱进	yu shi ju jin
+理所当然	li suo dang ran
+日常生活	ri chang sheng huo
+生活用品	sheng huo yong pin
+外卖	wai mai
+快递	kuai di
+收货地址	shou huo di zhi
+手机号码	shou ji hao ma
+电子邮箱	dian zi you xiang
+验证码	yan zheng ma
+二维码	er wei ma
+支付宝	zhi fu bao
+微信支付	wei xin zhi fu
+网上银行	wang shang yin hang
+公共交通	gong gong jiao tong
+高铁站	gao tie zhan
+地铁站	di tie zhan
+导航	dao hang
+目的地	mu di di
+天气预报	tian qi yu bao
+工作安排	gong zuo an pai
+工作计划	gong zuo ji hua
+工作总结	gong zuo zong jie
+会议纪要	hui yi ji yao
+会议时间	hui yi shi jian
+项目进度	xiang mu jin du
+项目管理	xiang mu guan li
+需求分析	xu qiu fen xi
+需求文档	xu qiu wen dang
+产品经理	chan pin jing li
+解决方案	jie jue fang an
+具体情况	ju ti qing kuang
+截止时间	jie zhi shi jian
+尽快处理	jin kuai chu li
+及时反馈	ji shi fan kui
+保持联系	bao chi lian xi
+沟通交流	gou tong jiao liu
+确认一下	que ren yi xia
+请查收	qing cha shou
+请确认	qing que ren
+附件	fu jian
+审批流程	shen pi liu cheng
+报销	bao xiao
+发票	fa piao
+远程办公	yuan cheng ban gong
+在线会议	zai xian hui yi
+共享文档	gong xiang wen dang
+用户体验	yong hu ti yan
+使用说明	shi yong shuo ming
+注意事项	zhu yi shi xiang
+常见问题	chang jian wen ti
+中文输入法	zhong wen shu ru fa
+常用词语	chang yong ci yu
+英文缩写	ying wen suo xie
+自动补全	zi dong bu quan
+简体中文	jian ti zhong wen
+开源项目	kai yuan xiang mu
+代码仓库	dai ma cang ku
+版本控制	ban ben kong zhi
+提交记录	ti jiao ji lu
+合并请求	he bing qing qiu
+拉取请求	la qu qing qiu
+代码审查	dai ma shen cha
+持续集成	chi xu ji cheng
+自动部署	zi dong bu shu
+一键部署	yi jian bu shu
+环境变量	huan jing bian liang
+配置文件	pei zhi wen jian
+命令行	ming ling hang
+虚拟环境	xu ni huan jing
+依赖管理	yi lai guan li
+软件开发	ruan jian kai fa
+操作系统	cao zuo xi tong
+数据库	shu ju ku
+服务器	fu wu qi
+客户端	ke hu duan
+浏览器	liu lan qi
+网络连接	wang luo lian jie
+连接超时	lian jie chao shi
+权限管理	quan xian guan li
+数据备份	shu ju bei fen
+恢复配置	hui fu pei zhi
+错误日志	cuo wu ri zhi
+异常处理	yi chang chu li
+单元测试	dan yuan ce shi
+集成测试	ji cheng ce shi
+性能优化	xing neng you hua
+人工智能	ren gong zhi neng
+机器学习	ji qi xue xi
+深度学习	shen du xue xi
+神经网络	shen jing wang luo
+大语言模型	da yu yan mo xing
+多模态	duo mo tai
+具身智能	ju shen zhi neng
+机器人	ji qi ren
+机械臂	ji xie bi
+遥操作	yao cao zuo
+运动控制	yun dong kong zhi
+轨迹规划	gui ji gui hua
+强化学习	qiang hua xue xi
+模仿学习	mo fang xue xi
+计算机视觉	ji suan ji shi jue
+数据采集	shu ju cai ji
+数据标注	shu ju biao zhu
+数据集	shu ju ji
+传感器	chuan gan qi
+摄像头	she xiang tou
+相机标定	xiang ji biao ding
+手眼标定	shou yan biao ding
+坐标系	zuo biao xi
+末端执行器	mo duan zhi xing qi
+
+# 日常与办公
+为什么	wei shen me
+怎么样	zen me yang
+怎么回事	zen me hui shi
+怎么办	zen me ban
+什么时候	shen me shi hou
+没关系的	mei guan xi de
+等一下	deng yi xia
+稍等片刻	shao deng pian ke
+知道啦	zhi dao la
+没办法	mei ban fa
+看一下	kan yi xia
+麻烦了	ma fan le
+不着急	bu zhao ji
+有时间	you shi jian
+不好说	bu hao shuo
+有问题	you wen ti
+没事儿	mei shi er
+收到谢谢	shou dao xie xie
+非常感谢	fei chang gan xie
+谢谢大家	xie xie da jia
+辛苦大家了	xin ku da jia le
+永远的神	yong yuan de shen
+笑死我了	xiao si wo le
+有一说一	you yi shuo yi
+下班了	xia ban le
+周末愉快	zhou mo yu kuai
+
+# 成语
+画蛇添足	hua she tian zu
+画龙点睛	hua long dian jing
+亡羊补牢	wang yang bu lao
+守株待兔	shou zhu dai tu
+刻舟求剑	ke zhou qiu jian
+掩耳盗铃	yan er dao ling
+井底之蛙	jing di zhi wa
+叶公好龙	ye gong hao long
+狐假虎威	hu jia hu wei
+杯弓蛇影	bei gong she ying
+一举两得	yi ju liang de
+一目了然	yi mu liao ran
+一蹴而就	yi cu er jiu
+一帆风顺	yi fan feng shun
+一针见血	yi zhen jian xue
+一如既往	yi ru ji wang
+一心一意	yi xin yi yi
+三思而行	san si er xing
+四面八方	si mian ba fang
+五湖四海	wu hu si hai
+七上八下	qi shang ba xia
+十全十美	shi quan shi mei
+百折不挠	bai zhe bu nao
+千方百计	qian fang bai ji
+万无一失	wan wu yi shi
+不言而喻	bu yan er yu
+不约而同	bu yue er tong
+不知不觉	bu zhi bu jue
+不忘初心	bu wang chu xin
+水到渠成	shui dao qu cheng
+顺其自然	shun qi zi ran
+因地制宜	yin di zhi yi
+因材施教	yin cai shi jiao
+持之以恒	chi zhi yi heng
+精益求精	jing yi qiu jing
+迎刃而解	ying ren er jie
+相辅相成	xiang fu xiang cheng
+恰到好处	qia dao hao chu
+锦上添花	jin shang tian hua
+雪中送炭	xue zhong song tan
+熟能生巧	shu neng sheng qiao
+学以致用	xue yi zhi yong
+集思广益	ji si guang yi
+见仁见智	jian ren jian zhi
+脚踏实地	jiao ta shi di
+未雨绸缪	wei yu chou mou
+厚积薄发	hou ji bo fa
+融会贯通	rong hui guan tong
+豁然开朗	huo ran kai lang
+柳暗花明	liu an hua ming
+心旷神怡	xin kuang shen yi
+海阔天空	hai kuo tian kong
+天长地久	tian chang di jiu
+马到成功	ma dao cheng gong
+前程似锦	qian cheng si jin
+大功告成	da gong gao cheng
+
+# 古诗词
+床前明月光	chuang qian ming yue guang
+疑是地上霜	yi shi di shang shuang
+举头望明月	ju tou wang ming yue
+低头思故乡	di tou si gu xiang
+春眠不觉晓	chun mian bu jue xiao
+处处闻啼鸟	chu chu wen ti niao
+夜来风雨声	ye lai feng yu sheng
+花落知多少	hua luo zhi duo shao
+白日依山尽	bai ri yi shan jin
+黄河入海流	huang he ru hai liu
+欲穷千里目	yu qiong qian li mu
+更上一层楼	geng shang yi ceng lou
+锄禾日当午	chu he ri dang wu
+汗滴禾下土	han di he xia tu
+谁知盘中餐	shui zhi pan zhong can
+粒粒皆辛苦	li li jie xin ku
+海上生明月	hai shang sheng ming yue
+天涯共此时	tian ya gong ci shi
+海内存知己	hai nei cun zhi ji
+天涯若比邻	tian ya ruo bi lin
+明月松间照	ming yue song jian zhao
+清泉石上流	qing quan shi shang liu
+独在异乡为异客	du zai yi xiang wei yi ke
+每逢佳节倍思亲	mei feng jia jie bei si qin
+清明时节雨纷纷	qing ming shi jie yu fen fen
+路上行人欲断魂	lu shang xing ren yu duan hun
+两个黄鹂鸣翠柳	liang ge huang li ming cui liu
+一行白鹭上青天	yi hang bai lu shang qing tian
+飞流直下三千尺	fei liu zhi xia san qian chi
+疑是银河落九天	yi shi yin he luo jiu tian
+天生我材必有用	tian sheng wo cai bi you yong
+千金散尽还复来	qian jin san jin huan fu lai
+长风破浪会有时	chang feng po lang hui you shi
+直挂云帆济沧海	zhi gua yun fan ji cang hai
+山重水复疑无路	shan chong shui fu yi wu lu
+柳暗花明又一村	liu an hua ming you yi cun
+春风又绿江南岸	chun feng you lv jiang nan an
+明月何时照我还	ming yue he shi zhao wo huan
+明月几时有	ming yue ji shi you
+把酒问青天	ba jiu wen qing tian
+但愿人长久	dan yuan ren chang jiu
+千里共婵娟	qian li gong chan juan
+大江东去	da jiang dong qu
+浪淘尽千古风流人物	lang tao jin qian gu feng liu ren wu
+人生若只如初见	ren sheng ruo zhi ru chu jian
+何事秋风悲画扇	he shi qiu feng bei hua shan
+
+# 软件、人工智能与机器人
+大模型	da mo xing
+自然语言处理	zi ran yu yan chu li
+生成式人工智能	sheng cheng shi ren gong zhi neng
+检索增强生成	jian suo zeng qiang sheng cheng
+视觉语言模型	shi jue yu yan mo xing
+多模态大模型	duo mo tai da mo xing
+扩散模型	kuo san mo xing
+卷积神经网络	juan ji shen jing wang luo
+注意力机制	zhu yi li ji zhi
+模型训练	mo xing xun lian
+模型推理	mo xing tui li
+模型微调	mo xing wei tiao
+训练数据	xun lian shu ju
+端到端	duan dao duan
+提示词	ti shi ci
+向量数据库	xiang liang shu ju ku
+分布式系统	fen bu shi xi tong
+微服务	wei fu wu
+容器化	rong qi hua
+负载均衡	fu zai jun heng
+应用程序接口	ying yong cheng xu jie kou
+开源软件	kai yuan ruan jian
+远程仓库	yuan cheng cang ku
+拉取代码	la qu dai ma
+提交代码	ti jiao dai ma
+推送到远端	tui song dao yuan duan
+自动化测试	zi dong hua ce shi
+回归测试	hui gui ce shi
+代码生成	dai ma sheng cheng
+编译器	bian yi qi
+嵌入式系统	qian ru shi xi tong
+机械手臂	ji xie shou bi
+灵巧手	ling qiao shou
+人形机器人	ren xing ji qi ren
+机器人操作系统	ji qi ren cao zuo xi tong
+运动规划	yun dong gui hua
+路径规划	lu jing gui hua
+逆运动学	ni yun dong xue
+正运动学	zheng yun dong xue
+坐标变换	zuo biao bian huan
+旋转矩阵	xuan zhuan ju zhen
+四元数	si yuan shu
+点云配准	dian yun pei zhun
+深度相机	shen du xiang ji
+相机内参	xiang ji nei can
+相机外参	xiang ji wai can
+双目标定	shuang mu biao ding
+力矩传感器	li ju chuan gan qi
+触觉传感器	chu jue chuan gan qi

@@ -47,6 +47,13 @@ def check(root, english):
                 return 'Translator or dependency mismatch for ' + name
             if active and not (build / (name + '.table.bin')).is_file():
                 return 'Missing compiled dictionary ' + name
+        filters = schema['engine'].get('filters', [])
+        if (schema.get('xense_common_phrases', {}).get('shortcut_version') != 1
+                or 'lua_filter@*xense_shortcuts' not in filters
+                or 'uniquifier@xense_shortcuts' not in filters
+                or not (build / 'xense_common_phrases.schema.yaml').is_file()
+                or not (root / 'lua/xense_shortcuts.lua').is_file()):
+            return 'Deploy updated Rime shortcuts'
     except (KeyError, TypeError, OSError, yaml.YAMLError, AttributeError):
         return 'Deploy Rime Ice terminology'
     return ''

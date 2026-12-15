@@ -40,6 +40,10 @@ class Candidate(C.Structure):
     ]
 
 
+class Commit(C.Structure):
+    _fields_ = [('data_size', C.c_int), ('text', C.c_char_p)]
+
+
 class Iterator(C.Structure):
     _fields_ = [
         ('ptr', C.c_void_p),
@@ -52,7 +56,7 @@ def copy_ignore(_directory, names):
     ignored = {'build', 'sync', 'installation.yaml', 'user.yaml'}
     return {
         name for name in names
-        if name in ignored or name.endswith('.userdb') or '.bak-' in name
+        if name in ignored or name.endswith(('.userdb', '.custom.yaml')) or '.bak-' in name
     }
 
 
@@ -87,6 +91,9 @@ class CandidateTests(unittest.TestCase):
                 ('RimeCreateSession', [], C.c_size_t),
                 ('RimeDestroySession', [C.c_size_t], C.c_int),
                 ('RimeSelectSchema', [C.c_size_t, C.c_char_p], C.c_int),
+                ('RimeSelectCandidate', [C.c_size_t, C.c_size_t], C.c_int),
+                ('RimeGetCommit', [C.c_size_t, C.POINTER(Commit)], C.c_int),
+                ('RimeFreeCommit', [C.POINTER(Commit)], C.c_int),
                 ('RimeClearComposition', [C.c_size_t], None),
                 ('RimeSimulateKeySequence', [C.c_size_t, C.c_char_p], C.c_int),
                 ('RimeCandidateListBegin', [C.c_size_t, C.POINTER(Iterator)], C.c_int),
@@ -111,41 +118,49 @@ class CandidateTests(unittest.TestCase):
             session = lib.RimeCreateSession()
             try:
                 self.assertTrue(lib.RimeSelectSchema(session, b'rime_ice'))
+                def page(code):
+                    lib.RimeClearComposition(session)
+                    lib.RimeSimulateKeySequence(session, code.encode())
+                    iterator, candidates = Iterator(), []
+                    if lib.RimeCandidateListBegin(session, C.byref(iterator)):
+                        try:
+                            while len(candidates) < 9 and lib.RimeCandidateListNext(
+                                    C.byref(iterator)):
+                                candidates.append(iterator.candidate.text.decode())
+                        finally:
+                            lib.RimeCandidateListEnd(C.byref(iterator))
+                    return candidates
+
                 cases = {
-                    'meiwenti': '没问题',
-                    'shouyanbiaoding': '手眼标定',
-                    'lerobot': 'LeRobot',
-                    'smolvla': 'SmolVLA',
-                    'xense': 'Xense',
-                    'taccap': 'TacCap',
-                    'rostwo': 'ROS2',
+                    'meiwenti': '没问题', 'mwt': '没问题', 'yyds': '永远的神',
+                    'zsh': '早上好', 'sys': '四元数', 'ddd': '端到端',
+                    'sbgb': '事半功倍', 'hualongdj': '画龙点睛',
+                    'cqmyg': '床前明月光', 'chuangqian': '床前明月光',
+                    'chuangqianminyueguang': '床前明月光', 'yqqlm': '欲穷千里目',
+                    'shouyanbiaoding': '手眼标定', 'sybd': '手眼标定',
+                    'shouybd': '手眼标定', 'souyanbiaoding': '手眼标定',
+                    'dyymx': '大语言模型', 'jszn': '具身智能',
+                    'lerobot': 'LeRobot', 'smolvla': 'SmolVLA', 'xense': 'Xense',
+                    'taccap': 'TacCap', 'rostwo': 'ROS2', 'gpu': 'GPU',
+                    'api': 'API', 'llm': 'LLM', 'ai': 'AI', 'lerob': 'LeRobot',
+                    'pytroch': 'PyTorch', 'githb': 'GitHub', 'develo': 'development',
                 }
                 for code, expected in cases.items():
                     with self.subTest(code=code):
-                        lib.RimeClearComposition(session)
-                        lib.RimeSimulateKeySequence(session, code.encode())
-                        iterator, candidates = Iterator(), []
-                        if lib.RimeCandidateListBegin(session, C.byref(iterator)):
-                            try:
-                                while len(candidates) < 12 and lib.RimeCandidateListNext(
-                                        C.byref(iterator)):
-                                    candidates.append(iterator.candidate.text.decode())
-                            finally:
-                                lib.RimeCandidateListEnd(C.byref(iterator))
-                        print(f'{code}: {" | ".join(candidates[:5])}')
-                        self.assertIn(expected, candidates)
+                        candidates = page(code)
+                        self.assertEqual(candidates.count(expected), 1, candidates)
+                        self.assertTrue(lib.RimeSelectCandidate(session, candidates.index(expected)))
+                        commit = Commit(C.sizeof(Commit) - C.sizeof(C.c_int))
+                        self.assertTrue(lib.RimeGetCommit(session, C.byref(commit)))
+                        try:
+                            self.assertEqual(commit.text.decode(), expected)
+                        finally:
+                            lib.RimeFreeCommit(C.byref(commit))
 
-                lib.RimeClearComposition(session)
-                lib.RimeSimulateKeySequence(session, b'women')
-                iterator, candidates = Iterator(), []
-                if lib.RimeCandidateListBegin(session, C.byref(iterator)):
-                    try:
-                        while len(candidates) < 5 and lib.RimeCandidateListNext(
-                                C.byref(iterator)):
-                            candidates.append(iterator.candidate.text.decode())
-                    finally:
-                        lib.RimeCandidateListEnd(C.byref(iterator))
-                self.assertEqual(candidates[0], '我们')
+                for code, expected in [('women', '我们'), ('shi', '是'), ('ai', '爱')]:
+                    self.assertEqual(page(code)[0], expected)
+                self.assertIn('建', page('jian'))
+                self.assertNotIn('积案', page('jian'))
             finally:
                 lib.RimeDestroySession(session)
                 lib.RimeFinalize()

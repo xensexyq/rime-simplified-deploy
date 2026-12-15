@@ -447,3 +447,49 @@ ScikitLearn
 Matplotlib
 Plotly
 Seaborn
+
+# 常用英文、工具与工程术语
+thanks	thanx
+please	pls
+tomorrow
+meeting
+schedule
+project
+report
+update
+review
+feedback
+configuration
+environment
+development
+deployment
+database
+network
+server
+client
+algorithm
+calibration
+robotics
+computer
+vision
+training
+inference
+dataset
+transformer
+Codex
+Cursor
+NVIDIA
+OpenGL
+OpenMP
+CMake
+Eigen
+LangChain
+Ollama
+vLLM
+OpenRouter
+MCP
+YOLO
+PCL
+OpenVINO
+Kubernetes	keights
+CI/CD	cicd

@@ -197,6 +197,24 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(custom.read_text(), first)
         self.assertEqual(len(list(self.user.glob('rime_ice.custom.yaml.bak-*'))), 1)
 
+    def test_shortcuts_and_user_overrides(self):
+        custom = self.user / 'rime_ice.custom.yaml'
+        custom.write_text(yaml.safe_dump({'patch': {
+            'menu/page_size': 6, 'long_word_filter/idx': 8,
+            'engine/filters/+': ['my_filter'],
+        }}))
+        self.run_deploy('--no-reload')
+        self.run_deploy('--no-reload')
+        schema = self.compiled()
+        self.assertEqual(schema['menu']['page_size'], 6)
+        self.assertEqual(schema['long_word_filter']['idx'], 8)
+        self.assertEqual(schema['engine']['filters'][-3:], [
+            'my_filter', 'lua_filter@*xense_shortcuts', 'uniquifier@xense_shortcuts'])
+        self.assertEqual(self.load('build/xense_common_phrases.schema.yaml')['english']['lerob'],
+                         'LeRobot')
+        (self.user / 'lua/xense_shortcuts.lua').unlink()
+        self.assertEqual(self.run_deploy('--doctor', check=False).returncode, 1)
+
     def test_english_words_enabled(self):
         self.run_deploy('--no-reload')
         entries = self.english_entries()
@@ -219,6 +237,7 @@ class DeployTests(unittest.TestCase):
         self.run_deploy('--no-reload', '--no-english')
         patch = self.load('rime_ice.custom.yaml')['patch']
         self.assertNotIn('xense_english_words', patch)
+        self.assertEqual(self.load('build/xense_common_phrases.schema.yaml')['english'], {})
         self.assertNotIn(
             'table_translator@xense_english_words',
             patch['engine/translators/+'],
@@ -245,7 +264,10 @@ class DeployTests(unittest.TestCase):
     def test_chinese_phrases_and_domain_terms(self):
         self.run_deploy('--no-reload')
         dictionary = (self.user / 'xense_common_phrases.dict.yaml').read_text()
-        for entry in ('没问题\tmeiwenti', '会议纪要\thuiyijiyao', '手眼标定\tshouyanbiaoding'):
+        self.assertEqual(self.compiled()['menu']['page_size'], 9)
+        self.assertEqual(self.compiled()['long_word_filter']['idx'], 10)
+        for entry in ('没问题\tmeiwenti', '会议纪要\thuiyijiyao', '手眼标定\tshouyanbiaoding',
+                      '手眼标定\tshouybd', '手眼标定\tsybd', '床前明月光\tcqmyg'):
             self.assertIn(entry, dictionary)
         entries = self.english_entries()
         for entry in [('ROS2', 'rostwo'), ('LeRobot', 'lerobot'),
