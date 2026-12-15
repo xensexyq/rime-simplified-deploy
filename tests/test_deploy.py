@@ -123,6 +123,23 @@ class DeployTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result
 
+    def test_doctor_detects_missing_seed_and_compiled_dictionary(self):
+        import json
+        seed = self.shared / 'rime_ice.schema.yaml'
+        (self.user / seed.name).rename(seed)
+        custom = self.user / 'custom_phrase.txt'
+        custom.write_text('keep')
+        (self.shared / custom.name).write_text('upstream')
+        result = self.run_deploy('--doctor', '--json', check=False)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)['needs'], ['rime-ice'])
+        self.assertFalse((self.user / 'build').exists())
+        self.run_deploy('--seed=' + str(self.shared), '--no-reload')
+        self.assertEqual(custom.read_text(), 'keep')
+        self.assertEqual(json.loads(self.run_deploy('--doctor', '--json').stdout)['status'], 'ready')
+        (self.user / 'build/xense_common_phrases.table.bin').unlink()
+        self.assertEqual(self.run_deploy('--doctor', check=False).returncode, 1)
+
     def load(self, path):
         return yaml.safe_load((self.user / path).read_text())
 

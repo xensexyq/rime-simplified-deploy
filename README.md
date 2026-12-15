@@ -253,3 +253,7 @@ fcitx5-remote -r
 ### 许可证
 
 [MIT](LICENSE)。内置中英文词表由项目维护；雾凇拼音及系统英文词表遵循各自许可证。
+
+## 组件检查
+
+运行 `bash deploy.sh --doctor --json` 可只读检查组件。退出码 0 表示就绪，1 表示待部署，3 表示检测到冲突。用 `--dry-run` 预览，用 `--install` 执行安装。 首次部署可用 `--seed=/path/to/rime-ice` 补齐雾凇文件，保留已有配置。

@@ -6,6 +6,8 @@ usage() {
   cat <<'EOF'
 Usage: bash deploy.sh [--no-reload] [--set-default] [--no-english]
 
+  --doctor [--json] / --dry-run   Inspect without writing.
+  --seed=DIR    Seed missing Rime Ice files before deployment.
   --no-reload   Deploy only; reload Fcitx5 yourself later.
   --set-default Put rime_ice first in default.custom.yaml (other schemas are preserved).
   --no-english  Disable this project's supplemental English candidates.
@@ -17,11 +19,19 @@ RIME_ENGLISH_WORDLIST and FCITX5_REMOTE.
 EOF
 }
 
+mode=install
+seed=
+checks=()
 reload=1
 set_default=0
 english=1
 for arg in "$@"; do
   case "$arg" in
+    --doctor) mode=check ;;
+    --dry-run) mode=check; checks+=(--dry-run) ;;
+    --json) checks+=(--json) ;;
+    --install) ;;
+    --seed=*) seed="${arg#*=}" ;;
     --no-reload|--no-restart) reload=0 ;;
     --set-default) set_default=1 ;;
     --no-english) english=0 ;;
@@ -38,11 +48,19 @@ wordlist="${RIME_ENGLISH_WORDLIST:-/usr/share/dict/words}"
 fcitx5_remote="${FCITX5_REMOTE:-fcitx5-remote}"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+if [[ $mode == check ]]; then
+  if [[ $english == 0 ]]; then checks+=(--english 0); fi
+  exec "$python_bin" -B "$script_dir/rime_state.py" "$rime_dir" "${checks[@]}"
+fi
+if (( ${#checks[@]} )); then echo '--json requires --doctor or --dry-run' >&2; exit 2; fi
 command -v rime_deployer >/dev/null || { echo 'Missing command: rime_deployer' >&2; exit 1; }
 if [[ $reload -eq 1 ]]; then
   command -v "$fcitx5_remote" >/dev/null || { echo "Missing command: $fcitx5_remote" >&2; exit 1; }
 fi
 "$python_bin" -c 'import yaml' || { echo 'Install python3-yaml first.' >&2; exit 1; }
+if [[ -n "$seed" ]]; then
+  "$python_bin" -B "$script_dir/rime_state.py" "$rime_dir" --seed "$seed"
+fi
 [[ -f "$rime_dir/rime_ice.schema.yaml" ]] || {
   echo "Missing Rime Ice schema: $rime_dir/rime_ice.schema.yaml" >&2
   echo 'Install Rime Ice for Fcitx5 first, then run this script again.' >&2
@@ -282,25 +300,7 @@ if ! build; then
   echo 'Deployment failed. Backup paths are printed above; see README.md for recovery.' >&2
   exit 1
 fi
-"$python_bin" - "$rime_dir/build" "$english" <<'PY'
-from pathlib import Path
-import sys
-
-import yaml
-
-build, english = Path(sys.argv[1]), sys.argv[2] == '1'
-schema = yaml.safe_load((build / 'rime_ice.schema.yaml').read_text())
-translators = schema['engine']['translators']
-dependencies = schema['schema'].get('dependencies', [])
-english_translator = 'table_translator@xense_english_words'
-assert (english_translator in translators) == english, 'English translator state was not deployed'
-assert ('xense_english_words' in dependencies) == english, 'English dependency state was not deployed'
-assert not english or (build / 'xense_english_words.table.bin').exists(), 'English dictionary was not compiled'
-assert 'table_translator@xense_common_phrases' in translators, 'Chinese translator missing'
-assert 'xense_common_phrases' in dependencies, 'Chinese dependency missing'
-assert (build / 'xense_common_phrases.table.bin').exists(), 'Chinese phrases were not compiled'
-print('Compiled Rime Ice configuration verified.')
-PY
+"$python_bin" -B "$script_dir/rime_state.py" "$rime_dir" --english "$english"
 
 if [[ $reload -eq 0 ]]; then
   echo 'Deployment complete. Reload Fcitx5 before testing the new candidates.'
