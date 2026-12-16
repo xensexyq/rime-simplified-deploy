@@ -302,7 +302,7 @@ patch['engine/translators/+'] = translators
 patch['schema/dependencies/+'] = dependencies
 patch[CHINESE] = {
     'dictionary': CHINESE,
-    'shortcut_version': 1,
+    'shortcut_version': 2,
     'enable_completion': False,
     'enable_sentence': False,
     'enable_user_dict': False,
@@ -314,6 +314,11 @@ phrase_schema = dependency_schema(CHINESE, 'Xense 常用中文词组')
 phrase_schema.update(initials=initials, english=shortcuts)
 shortcuts_lua = (source / 'lua/xense_shortcuts.lua').read_text()
 
+# Keep preferences out of the top-level user dictionary sync set.
+local_state = root / 'xense_local'
+if local_state.is_symlink() or (local_state / 'choices.userdb').is_symlink():
+    sys.exit('Refusing to write local candidate preferences through a symlink.')
+local_state.mkdir(mode=0o700, exist_ok=True)
 (root / 'lua').mkdir(exist_ok=True)
 write_atomic(root / 'lua/xense_shortcuts.lua', shortcuts_lua)
 write_atomic(root / f'{CHINESE}.dict.yaml', chinese_dict)

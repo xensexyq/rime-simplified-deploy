@@ -215,6 +215,28 @@ class DeployTests(unittest.TestCase):
         (self.user / 'lua/xense_shortcuts.lua').unlink()
         self.assertEqual(self.run_deploy('--doctor', check=False).returncode, 1)
 
+    def test_redeploy_preserves_local_choices_and_detects_old_filter(self):
+        self.run_deploy('--no-reload')
+        private = self.user / 'xense_local'
+        self.assertEqual(private.stat().st_mode & 0o077, 0)
+        state = private / 'choices.userdb'
+        state.mkdir()
+        marker = state / 'marker'
+        marker.write_text('keep')
+        compiled = self.compiled()
+        compiled['xense_common_phrases']['shortcut_version'] = 1
+        (self.user / 'build/rime_ice.schema.yaml').write_text(yaml.safe_dump(compiled))
+        self.assertEqual(self.run_deploy('--doctor', check=False).returncode, 1)
+        self.run_deploy('--no-reload')
+        self.assertEqual(marker.read_text(), 'keep')
+
+    def test_preferences_do_not_follow_symlinks(self):
+        (self.user / 'xense_local').symlink_to(self.shared, target_is_directory=True)
+        result = self.run_deploy('--no-reload', check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('symlink', result.stderr)
+        self.assertFalse((self.user / 'rime_ice.custom.yaml').exists())
+
     def test_english_words_enabled(self):
         self.run_deploy('--no-reload')
         entries = self.english_entries()

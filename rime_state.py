@@ -48,7 +48,8 @@ def check(root, english):
             if active and not (build / (name + '.table.bin')).is_file():
                 return 'Missing compiled dictionary ' + name
         filters = schema['engine'].get('filters', [])
-        if (schema.get('xense_common_phrases', {}).get('shortcut_version') != 1
+        if (schema.get('xense_common_phrases', {}).get('shortcut_version') != 2
+                or not (root / 'xense_local').is_dir()
                 or 'lua_filter@*xense_shortcuts' not in filters
                 or 'uniquifier@xense_shortcuts' not in filters
                 or not (build / 'xense_common_phrases.schema.yaml').is_file()
